@@ -1,0 +1,49 @@
+# License and copyright for files that can't carry an SPDX header, or shouldn't
+# (docs/development.md#licensing). Code and config files carry their own headers.
+#
+# When several annotations match a file, the last one wins, so the project's own
+# catch-all annotation goes first and the template's exact lists go after it.
+version = 1
+
+# --- The project's own files --------------------------------------------------
+# Added at bootstrap (BOOTSTRAP.md, step 3): a catch-all annotation with the
+# project's copyright and license.
+
+# --- Material from ymir-project-template --------------------------------------
+# Listed exactly, never by glob, so a project's new files never fall under them.
+# Bootstrap removes files it deletes and adds the project's copyright holder.
+
+[[annotations]]
+path = [
+  "AGENTS.md",
+  "BOOTSTRAP.md",
+  "CLAUDE.md",
+  "README.md",
+  "decisions/README.md",
+  "decisions/_template.md",
+  "decisions/DD-01-documentation-homes.md",
+  "decisions/DD-02-engineering-baseline.md",
+  "decisions/DD-03-work-tracking.md",
+  "docs/README.md",
+  "docs/_template.md",
+  "docs/development.md",
+  "docs/glossary.md",
+  "docs/vision.md",
+  "docs/work-tracking.md",
+  "docs/writing-guide.md",
+  "prompts/adr.md",
+  "prompts/capture.md",
+  "prompts/doc-audit.md",
+  "prompts/handoff.md",
+  "prompts/open-question.md",
+  "prompts/ticket.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Tyler Medlin"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["NOTICE"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Tyler Medlin"
+SPDX-License-Identifier = "Apache-2.0"

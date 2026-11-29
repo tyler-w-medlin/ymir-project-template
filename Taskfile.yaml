@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Tyler Medlin
+# SPDX-License-Identifier: Apache-2.0
+#
+# Build orchestration (DD-02 decision 4). Every command a developer or CI runs is a task here.
+# Sub-projects add their own Taskfile.yaml and are included below under a namespace.
+version: '3'
+
+# includes:
+#   app:
+#     taskfile: ./app/Taskfile.yaml
+#     dir: ./app
+
+tasks:
+  default:
+    desc: List every task
+    silent: true
+    cmds:
+      - task --list
+
+  setup:
+    desc: Set up this machine (safe to re-run)
+    cmds:
+      - ./setup.sh
+
+  lint:
+    desc: Run every linter, formatter check, and type check
+    cmds:
+      - task: lint:license
+      # The stack's linters are added by the first build ticket (docs/development.md#the-foundation-gate).
+
+  lint:license:
+    desc: Check every file declares its license and copyright (docs/development.md#licensing)
+    cmds:
+      - reuse lint
+
+  test:
+    desc: Run every test suite
+    silent: true
+    cmds:
+      # Replaced by the first build ticket (docs/development.md#the-foundation-gate).
+      - echo "Nothing to test yet - the testing and linting decision adds it."

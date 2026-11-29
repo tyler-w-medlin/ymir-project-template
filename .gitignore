@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Tyler Medlin
+# SPDX-License-Identifier: Apache-2.0
+
+# OS and editor files. The stack's entries are added with it.
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+.task/
+
+# Local agent settings (shared settings and .claude/commands are committed)
+.claude/settings.local.json
