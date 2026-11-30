@@ -11,7 +11,7 @@ Ymir is a starting point for a new project developed together with an LLM agent.
 
 ### Starting a project
 
-1. Create a repo from this template, or clone it and start a fresh git history.
+1. Create a repo from this template, or clone it and start a fresh git history. Don't copy the files by hand: a plain copy can turn the agent symlinks into files.
 2. Open an agent session in it. The agent sees `BOOTSTRAP.md` and walks you through naming the project, choosing its license, connecting or setting up a work tracker, and drafting the vision.
 3. Talk through the idea. Whenever something is settled, ask the agent to capture it (`prompts/capture.md`).
 

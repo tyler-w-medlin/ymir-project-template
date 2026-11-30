@@ -21,7 +21,7 @@ No feature code is written until each of these has a `Decided` ADR (DD-02 decisi
 | **Testing and linting** | Test frameworks, linters, formatters, and the type checker |
 | **Infrastructure** | Where it runs, the environments, CI, and how a build reaches each environment |
 
-Bootstrap seeds these as Open decisions. An agent asked to write feature code before they're decided says so, and offers to work on the open decision instead.
+Each is an Open row in [`decisions/README.md`](../decisions/README.md) until its ADR is written. An agent asked to write feature code before they're decided says so, and offers to work on the open decision instead.
 
 The first build ticket implements them: the project skeleton, real `lint` and `test` tasks, CI running both, and `setup.sh` installing everything.
 
@@ -75,7 +75,7 @@ The first build ticket implements them: the project skeleton, real `lint` and `t
 - **Example SPDX tags in docs** go between `REUSE-IgnoreStart` and `REUSE-IgnoreEnd` comments, as above. Otherwise `reuse lint` reads them as the file's own license.
 - **Markdown and files that can't hold a comment** are covered by `REUSE.toml`, not by headers. Docs get rewritten as the project grows, and a header would keep a stale holder or license on them.
 - **Material from ymir-project-template** stays under its licenses: Apache 2.0 for code and config, CC BY 4.0 for documentation. `REUSE.toml` lists those files exactly, and `NOTICE` credits the template. Keep `NOTICE`, and keep the template's copyright line in any header it put there. Add your own copyright line beside it when you change the file.
-- The project's own license is its license ADR, written at bootstrap. Full license texts live in `LICENSES/`, and the root `LICENSE` is a copy of the project's main license so the repo host detects it.
+- The project's own license, its holder, and whether REUSE is kept are DD-04. Full license texts live in `LICENSES/`, and the root `LICENSE` is a copy of the project's main license so the repo host detects it.
 
 ## Commands
 

@@ -8,6 +8,10 @@ Work through the steps in order. Ask one group of questions at a time, and show 
 
 Tell the developer the repo hasn't been bootstrapped yet, and confirm they want to do it now. If they don't, stop. Every other instruction in `AGENTS.md` still applies.
 
+Then check the agent links: `CLAUDE.md` should be a symlink to `AGENTS.md`, and `.claude/commands` a symlink to `../prompts` (DD-01 decision 7). Copying the template by hand can turn them into plain files, which then drift. If either isn't a symlink, have the developer run `./setup.sh` now: it replaces an identical copy with the link, and reports one that has changed.
+
+If the developer brought an idea or starter document, read it before step 2 and use it as input throughout. Treat its leads as leads, not decisions.
+
 ## 2. Name the project
 
 Ask for:
@@ -34,7 +38,18 @@ Ask for:
 
 Then:
 
-1. **`LICENSES/`:** keep `Apache-2.0.txt` and `CC-BY-4.0.txt`, since the template's material is still under them. Add the project's license text, unmodified, with `reuse download <SPDX-ID>` if REUSE is kept. A proprietary project adds a `LicenseRef-Proprietary.txt` stating its terms instead.
+1. **`LICENSES/`:** keep `Apache-2.0.txt` and `CC-BY-4.0.txt`, since the template's material is still under them. Add the project's license text, unmodified, with `reuse download <SPDX-ID>` if REUSE is kept. A proprietary project adds a `LicenseRef-Proprietary.txt` stating its terms instead. Offer this as a starting point, and say it's a common notice, not legal advice:
+   ```
+   Copyright <year> <holder>. All rights reserved.
+
+   This software and its documentation are proprietary and confidential.
+   No part of them may be copied, modified, distributed, or used, in whole
+   or in part, without the prior written permission of the copyright holder.
+
+   Files marked as licensed under other terms, including material from
+   ymir-project-template under the Apache License 2.0 or CC BY 4.0, are
+   excluded and remain under those terms.
+   ```
 2. **`LICENSE`:** replace it with an exact copy of the project's main license text, so the repo host detects it.
 3. **`NOTICE`:** replace it with:
    ```
@@ -48,10 +63,10 @@ Then:
    Files taken from it have been adapted for this project.
    ```
 4. **`REUSE.toml`**, if REUSE is kept:
-   - Fill in *The project's own files* with a catch-all annotation: `path = "**"`, `precedence = "closest"`, and the project's copyright and license.
-   - In the template's annotations, make `SPDX-FileCopyrightText` a list with the template's line and the project's line. Leave the template's licenses alone.
+   - Fill in *The project's own files* with a catch-all annotation: `path = "**"`, `precedence = "closest"`, and the project's copyright and license. Replace that section's comment with one naming DD-04.
+   - In the template's annotations, make `SPDX-FileCopyrightText` a list with the template's line and the project's line. Leave the template's licenses alone. If the two lines would be identical (the project's holder is the template's author, in the same year), leave the single line.
 5. **If REUSE is dropped:** delete `REUSE.toml`, the `lint:license` task and its call in `lint`, and `reuse` from `Brewfile`, and remove the REUSE rules from [Development § Licensing](docs/development.md#licensing). Keep `LICENSES/`, `NOTICE`, and the SPDX headers already in template files: Apache 2.0 §4 requires keeping those notices.
-6. **Record it** as DD-04, with `prompts/adr.md`: the project's license, the holder, and whether REUSE is kept.
+6. **Record it** as DD-04, with `prompts/adr.md`: the project's license, the holder, and whether REUSE is kept. Ask why the rejected licenses lost; don't supply the reason. Its outcome's home is the last bullet of [Development § Licensing](docs/development.md#licensing): add the license by name and SPDX identifier, so new files' headers can copy it.
 
 ## 4. Work tracking
 
@@ -75,27 +90,53 @@ Collect, and confirm back:
 
 If the agent can reach the tracker, verify the workspace and projects by reading them. If the projects don't exist yet, offer to create them.
 
+Unless their tracker is Backlog.md, delete [Work Tracking § Backlog.md](docs/work-tracking.md#backlogmd), and the sentence in *Handoffs* that links to it.
+
 ### If they don't have one
 
 Explain that DD-03 recommends a local tracker. Summarise the options from DD-03's *Options considered*, then recommend its default: **Backlog.md**. It needs no server, keeps tickets as Markdown in the repo under `backlog/`, and can be read by any agent, with or without its MCP server. If they agree:
 
-1. Uncomment the tracker line in `Brewfile`.
-2. Add its step to `setup.sh` (the tracker section has the placeholder).
-3. Have the developer run `./setup.sh`, then initialise the tracker in the repo, following its documentation.
-4. Record it in the `AGENTS.md` table, and fill in `{{TRACKER_SLUG_FORMAT}}` and `{{TRACKER_STATUSES}}` in `docs/work-tracking.md` from the tracker's configuration.
-5. If REUSE is kept, make sure the tracker's files are covered. The project's catch-all annotation covers them.
+1. **Install:** uncomment `brew "backlog-md"` in `Brewfile`, and in `setup.sh` replace the tracker section's `ok` line with its commented Backlog.md block.
+2. **Initialise:** have the developer run `./setup.sh`, then `backlog init "{{PROJECT_NAME}}"`, answering:
+   - files in `backlog/` and config in `backlog/config.yml` (the defaults);
+   - the default task prefix, so slugs are `TASK-N`;
+   - **skip AI integration**. Its agent instructions would duplicate and contradict `docs/work-tracking.md`, and the MCP server is set up in the developer's editor instead (item 6);
+   - no advanced settings.
+3. **Check the config:** read `backlog/config.yml` and confirm the task prefix and statuses. Offer a starting set of labels in its `labels:` list, such as `decision`, `tooling`, and `docs`, and add area labels once code exists. Milestones aren't in the config: suggest a few phases, and have the developer create them with `backlog milestone add "<name>"`, then `backlog milestone list`. Record the labels and milestones agreed as bullets in [Work Tracking § Tickets](docs/work-tracking.md#tickets).
+4. **Record it** in the `AGENTS.md` table:
 
-If they prefer another option from DD-03, set that one up instead, and record it the same way.
+   | | |
+   |---|---|
+   | **Tracker** | Backlog.md (local, in `backlog/`) |
+   | **Access** | The `backlog` CLI, or its MCP server (`backlog mcp start`). Tickets are read freely, and changed only through the CLI or MCP ([Work Tracking § Backlog.md](docs/work-tracking.md#backlogmd)). |
+   | **Workspace** | This repo (`backlog/config.yml`) |
+   | **Projects** | One, `TASK`, covering the whole repo. |
+
+   In `docs/work-tracking.md`, `{{TRACKER_SLUG_FORMAT}}` is `TASK-N`, e.g. `TASK-12`, and `{{TRACKER_STATUSES}}` is a table of the configured statuses. For the defaults:
+
+   | Status | Means |
+   |---|---|
+   | To Do | Written and ready to pick up. Its scope is the description. |
+   | In Progress | Being worked on. A multi-session ticket keeps its latest handoff in its Implementation Notes. |
+   | Done | Built, `task lint` and `task test` pass, and the docs are updated ([Backlog.md § Sections in Backlog.md's fields](#sections-in-backlogmds-fields)). |
+
+   Keep [Work Tracking § Backlog.md](docs/work-tracking.md#backlogmd), and delete its `template:` comment.
+5. **REUSE:** if REUSE is kept, the project's catch-all annotation covers `backlog/`.
+6. **MCP, optional:** offer to add the server to the developer's agent or editor config: command `backlog`, args `mcp start`, and `BACKLOG_CWD` set to the repo's absolute path. Don't add Backlog.md's workflow instructions to `AGENTS.md`: Work Tracking § Backlog.md already says how its guide relates to the house format.
+
+If they prefer another option from DD-03, set that one up instead, record it the same way, and delete [Work Tracking § Backlog.md](docs/work-tracking.md#backlogmd) and the sentence in *Handoffs* that links to it.
 
 ### If they opt out
 
-Only an explicit "no tracker" counts as opting out. In `AGENTS.md`, record `None (opted out, {{BOOTSTRAP_DATE}})` for the tracker and `—` for the other rows. In `docs/work-tracking.md`, replace the *Tickets*, *Statuses*, *Changing a ticket*, and *Handoffs* sections with one line: "No tracker: see [Without a tracker](#without-a-tracker) (DD-03 decision 4)." Keep *Writing a ticket* and *Without a tracker*.
+Only an explicit "no tracker" counts as opting out. In `AGENTS.md`, record `None (opted out, {{BOOTSTRAP_DATE}})` for the tracker and `—` for the other rows. In `docs/work-tracking.md`, replace the *Tickets*, *Statuses*, *Changing a ticket*, *Handoffs*, and *Backlog.md* sections with one line: "No tracker: see [Without a tracker](#without-a-tracker) (DD-03 decision 4)." Keep *Writing a ticket* and *Without a tracker*.
 
 ## 5. Vision and glossary
 
 Interview the developer for `docs/vision.md`, one section at a time: the problem, who it's for, goals, non-goals, and what success looks like. Write it in their words, tightened. Mark anything they're unsure of as an open question in the text, not a guess.
 
-Add the first terms that came up to `docs/glossary.md`.
+As each answer comes in, check it against the sections already written and any starter document, and raise a conflict as soon as you see one. For example, a feature that a non-goal rules out, or a rule that breaks an earlier goal. Settle it with the developer before writing the section.
+
+Add the first terms that came up to `docs/glossary.md`. When the developer uses two words for one concept, or a word the vision contradicts (an "owner" in a design that has none), ask them to pick one term, and record the other under *Not to be confused with*.
 
 ## 6. Seed the open decisions
 
@@ -111,13 +152,16 @@ Add Open rows to `decisions/README.md`, numbered from DD-05:
   - Privacy and data retention
   - Repo visibility
 
-If there's a tracker, offer to create a ticket per open decision using the template in [Work Tracking § Writing a ticket](docs/work-tracking.md#writing-a-ticket), and make that ticket the row's owner. Otherwise the owner is `—`.
+If there's a tracker, offer to create a decision ticket per open decision, in the shape given in `prompts/open-question.md`, and make that ticket the row's owner. With a CLI tracker the agent can't run, give the developer one command per ticket, in dependency order, so ticket numbers and dependencies line up. Otherwise the owner is `—`.
 
 ## 7. Remove the template scaffolding
 
 1. In `README.md`, delete everything from `<!-- template:start -->` to `<!-- template:end -->`, inclusive.
 2. In `AGENTS.md`, delete the blockquote that mentions `BOOTSTRAP.md`.
-3. Delete this file, and remove it from `REUSE.toml`.
+3. Delete `CONTRIBUTING.md`, which is about contributing to ymir-project-template, not to this project, and remove it from `REUSE.toml`. If the developer wants contribution guidelines, write the project's own.
+4. If the developer brought a starter document, and everything in it is now in the vision, the glossary, or tickets, offer to delete it. Keeping it leaves a second, stale copy of the vision (DD-01). Move any lead worth keeping, such as an option already ruled out, into the *Context* of the decision ticket it belongs to first.
+5. Search, ignoring case, for `template:` and `bootstrap`, and resolve each comment or line still left, such as those in `Brewfile` and `setup.sh`. Once this file is gone, only Decided ADRs should mention bootstrap.
+6. Delete this file, and remove it from `REUSE.toml`.
 
 ## 8. Hand over
 

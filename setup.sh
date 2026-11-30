@@ -57,7 +57,15 @@ link() { # link <target> <path>
   if [[ -L "$path" && "$(readlink "$path")" == "$target" ]]; then
     ok "$path -> $target"
   elif [[ -e "$path" && ! -L "$path" ]]; then
-    todo "$path exists and is not a symlink; replace it with a link to $target"
+    # A checkout or copy that dropped the symlink leaves a plain copy of the
+    # target. An identical copy is safe to replace; a changed one is left alone.
+    if diff -rq "$path" "$(dirname "$path")/$target" >/dev/null 2>&1; then
+      rm -rf "$path"
+      ln -s "$target" "$path"
+      ok "$path -> $target (replaced an identical copy)"
+    else
+      todo "$path exists, is not a symlink, and differs from $target; merge any changes into $target, delete $path, and re-run"
+    fi
   else
     mkdir -p "$(dirname "$path")"
     ln -sfn "$target" "$path"
@@ -79,9 +87,18 @@ else
 fi
 
 # --- Work tracker (DD-03) -----------------------------------------------------
-# Bootstrap adds the tracker's setup here, if it needs any beyond Brewfile.
+# Bootstrap replaces this section with the tracker's check, or deletes the
+# commented block if the tracker needs nothing beyond Brewfile.
 step "Work tracker"
 ok "nothing to set up"
+# Backlog.md: replace the line above with this block, and enable it in Brewfile.
+# if ! command -v backlog >/dev/null 2>&1; then
+#   todo "backlog not found on PATH; check the Brewfile entry (brew info backlog-md)"
+# elif [[ ! -f backlog/config.yml ]]; then
+#   todo "Initialise the tracker: backlog init (BOOTSTRAP.md step 4 or docs/work-tracking.md#backlogmd)"
+# else
+#   ok "Backlog.md: backlog/config.yml found"
+# fi
 
 # --- Project toolchain (DD-02 decision 2) -------------------------------------
 # The first build ticket adds the stack's toolchain, linters, and test runners here.

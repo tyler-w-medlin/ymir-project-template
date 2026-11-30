@@ -8,5 +8,4 @@ brew "go-task"
 brew "reuse"   # license compliance: task lint:license (docs/development.md#licensing)
 
 # Work tracker (DD-03). Uncommented at bootstrap if the project uses Backlog.md.
-# Check the formula name against Backlog.md's install docs when enabling it.
 # brew "backlog-md"

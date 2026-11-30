@@ -11,13 +11,14 @@ version = 1
 
 # --- Material from ymir-project-template --------------------------------------
 # Listed exactly, never by glob, so a project's new files never fall under them.
-# Bootstrap removes files it deletes and adds the project's copyright holder.
+# A file deleted from the repo is removed from these lists.
 
 [[annotations]]
 path = [
   "AGENTS.md",
   "BOOTSTRAP.md",
   "CLAUDE.md",
+  "CONTRIBUTING.md",
   "README.md",
   "decisions/README.md",
   "decisions/_template.md",

@@ -29,7 +29,7 @@ With no existing tracker, the project sets up a local one. The default is Backlo
 
 - it needs no server or account;
 - its tickets are Markdown files in the repo (`backlog/`), versioned with the code they describe;
-- any agent can read and write them as files, and an MCP server is there for tools that use one;
+- any agent can read them as plain files, and changes go through its CLI, or the MCP server for tools that use one, which keep metadata and relations intact;
 - it has a terminal board and a local web board for people.
 
 ### 4. Opting out is explicit
