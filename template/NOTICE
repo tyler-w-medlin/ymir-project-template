@@ -1,0 +1,9 @@
+{{PROJECT_NAME}}
+Copyright {{COPYRIGHT_YEAR}} {{COPYRIGHT_HOLDER}}
+
+This project was started from ymir-project-template
+(https://github.com/tyler-w-medlin/ymir-project-template),
+at commit {{YMIR_COMMIT}},
+Copyright 2026 Tyler Medlin, licensed under the Apache License 2.0
+(code and configuration) and CC BY 4.0 (documentation).
+Files taken from it have been adapted for this project.

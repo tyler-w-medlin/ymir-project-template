@@ -1,14 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Tyler Medlin
 # SPDX-License-Identifier: Apache-2.0
 #
-# Build orchestration (DD-02 decision 4). Every command a developer or CI runs is a task here.
-# Sub-projects add their own Taskfile.yaml and are included below under a namespace.
+# Tasks for working on Ymir itself. A created project's tasks are in template/Taskfile.yaml.
 version: '3'
-
-# includes:
-#   app:
-#     taskfile: ./app/Taskfile.yaml
-#     dir: ./app
 
 tasks:
   default:
@@ -17,25 +11,23 @@ tasks:
     cmds:
       - task --list
 
-  setup:
-    desc: Set up this machine (safe to re-run)
-    cmds:
-      - ./setup.sh
-
   lint:
-    desc: Run every linter, formatter check, and type check
+    desc: Run every linter
     cmds:
+      - task: lint:shell
       - task: lint:license
-      # The stack's linters are added by the first build ticket (docs/development.md#the-foundation-gate).
+
+  lint:shell:
+    desc: Check the shell scripts, including the template's setup.sh
+    cmds:
+      - shellcheck install.sh tests/*.sh template/setup.sh
 
   lint:license:
-    desc: Check every file declares its license and copyright (docs/development.md#licensing)
+    desc: Check every file declares its license and copyright
     cmds:
       - reuse lint
 
   test:
-    desc: Run every test suite
-    silent: true
+    desc: Run every test
     cmds:
-      # Replaced by the first build ticket (docs/development.md#the-foundation-gate).
-      - echo "Nothing to test yet - the testing and linting decision adds it."
+      - bash tests/install_test.sh

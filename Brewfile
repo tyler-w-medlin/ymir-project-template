@@ -1,11 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Tyler Medlin
 # SPDX-License-Identifier: Apache-2.0
 #
-# Homebrew packages installed by setup.sh (DD-02 decision 5).
-# A change that needs a new tool adds it here in the same change.
+# Tools for working on Ymir itself. A created project's tools are in template/Brewfile.
 
 brew "go-task"
-brew "reuse"   # license compliance: task lint:license (docs/development.md#licensing)
-
-# Work tracker (DD-03). Uncommented at bootstrap if the project uses Backlog.md.
-# brew "backlog-md"
+brew "reuse"        # task lint:license
+brew "shellcheck"   # task lint:shell

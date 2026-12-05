@@ -8,7 +8,7 @@ Work through the steps in order. Ask one group of questions at a time, and show 
 
 Tell the developer the repo hasn't been bootstrapped yet, and confirm they want to do it now. If they don't, stop. Every other instruction in `AGENTS.md` still applies.
 
-Then check the agent links: `CLAUDE.md` should be a symlink to `AGENTS.md`, and `.claude/commands` a symlink to `../prompts` (DD-01 decision 7). Copying the template by hand can turn them into plain files, which then drift. If either isn't a symlink, have the developer run `./setup.sh` now: it replaces an identical copy with the link, and reports one that has changed.
+Then check the agent links: `CLAUDE.md` should be a symlink to `AGENTS.md`, and `.claude/commands` a symlink to `../prompts` (DD-01 decision 7). The installer creates them as symlinks, but a copy made another way can turn them into plain files, which then drift. If either isn't a symlink, have the developer run `./setup.sh` now: it replaces an identical copy with the link, and reports one that has changed.
 
 If the developer brought an idea or starter document, read it before step 2 and use it as input throughout. Treat its leads as leads, not decisions.
 
@@ -24,7 +24,7 @@ Ask for:
 
 `{{BOOTSTRAP_DATE}}` is today's date, `YYYY-MM-DD`.
 
-Replace every placeholder in the repo. Search for `{{` to find them, and leave the `{{TRACKER_*}}` ones for step 4. Afterwards, nothing matching `{{` should remain except in this file.
+Replace every placeholder in the repo. Search for `{{` to find them, and leave the `{{COPYRIGHT_*}}` ones for step 3 and the `{{TRACKER_*}}` ones for step 4. Afterwards, only those should match `{{` outside this file.
 
 ## 3. License
 
@@ -51,17 +51,7 @@ Then:
    excluded and remain under those terms.
    ```
 2. **`LICENSE`:** replace it with an exact copy of the project's main license text, so the repo host detects it.
-3. **`NOTICE`:** replace it with:
-   ```
-   {{PROJECT_NAME}}
-   Copyright <year> <holder>
-
-   This project was started from ymir-project-template
-   (https://github.com/tyler-w-medlin/ymir-project-template),
-   Copyright 2026 Tyler Medlin, licensed under the Apache License 2.0
-   (code and configuration) and CC BY 4.0 (documentation).
-   Files taken from it have been adapted for this project.
-   ```
+3. **`NOTICE`:** fill in `{{COPYRIGHT_YEAR}}` and `{{COPYRIGHT_HOLDER}}`. Keep the rest, including the template commit the installer recorded: it credits the template, as its licenses require. If the commit line still reads `{{YMIR_COMMIT}}`, the template was copied without the installer; ask the developer which commit it came from, or delete that line.
 4. **`REUSE.toml`**, if REUSE is kept:
    - Fill in *The project's own files* with a catch-all annotation: `path = "**"`, `precedence = "closest"`, and the project's copyright and license. Replace that section's comment with one naming DD-04.
    - In the template's annotations, make `SPDX-FileCopyrightText` a list with the template's line and the project's line. Leave the template's licenses alone. If the two lines would be identical (the project's holder is the template's author, in the same year), leave the single line.
@@ -156,12 +146,11 @@ If there's a tracker, offer to create a decision ticket per open decision, in th
 
 ## 7. Remove the template scaffolding
 
-1. In `README.md`, delete everything from `<!-- template:start -->` to `<!-- template:end -->`, inclusive.
-2. In `AGENTS.md`, delete the blockquote that mentions `BOOTSTRAP.md`.
-3. Delete `CONTRIBUTING.md`, which is about contributing to ymir-project-template, not to this project, and remove it from `REUSE.toml`. If the developer wants contribution guidelines, write the project's own.
-4. If the developer brought a starter document, and everything in it is now in the vision, the glossary, or tickets, offer to delete it. Keeping it leaves a second, stale copy of the vision (DD-01). Move any lead worth keeping, such as an option already ruled out, into the *Context* of the decision ticket it belongs to first.
-5. Search, ignoring case, for `template:` and `bootstrap`, and resolve each comment or line still left, such as those in `Brewfile` and `setup.sh`. Once this file is gone, only Decided ADRs should mention bootstrap.
-6. Delete this file, and remove it from `REUSE.toml`.
+1. In `AGENTS.md`, delete the blockquote that mentions `BOOTSTRAP.md`.
+2. If the developer brought a starter document, and everything in it is now in the vision, the glossary, or tickets, offer to delete it. Keeping it leaves a second, stale copy of the vision (DD-01). Move any lead worth keeping, such as an option already ruled out, into the *Context* of the decision ticket it belongs to first.
+3. Search, ignoring case, for `template:` and `bootstrap`, and resolve each comment or line still left, such as those in `Brewfile` and `setup.sh`. Once this file is gone, only Decided ADRs should mention bootstrap.
+4. Search for `{{`: nothing should remain outside this file.
+5. Delete this file, and remove it from `REUSE.toml`.
 
 ## 8. Hand over
 
