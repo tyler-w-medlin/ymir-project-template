@@ -2,11 +2,15 @@
 
 *Every world starts with a giant corpse. Every project starts here.*
 
-Ymir is a starting point for a new project developed together with an LLM agent. It has no stack. It provides:
+> Over the past couple of years I've kept refining how I interact with agents & the project guardrails I put in place to work effectively and get consistent results. In large part it comes down to maintaining adequate engineering rigor through design decisions, proper documentation, and project planning. I've put together this template so I can start from a solid baseline for any new project I undertake.
+>
+> — Tyler
 
-- **a documentation system** where each kind of content has one home (`template/decisions/DD-01`);
-- **an engineering baseline:** tracked work, a foundation gate before feature code, required tests and linting, go-task, and a maintained `setup.sh` (`template/decisions/DD-02`, `DD-03`);
-- **an agent guide** (`template/AGENTS.md`, with `CLAUDE.md` symlinked to it) and workflow prompts (`template/prompts/`).
+Ymir is a starting point for a new project developed together with an LLM agent. It has no stack. It prescribes:
+- `decisions/`: the home of design decisions for the project as well as a decision doc template
+- `docs/`: markdown based project documentation
+- `prompts/` & `AGENTS.md`: prompts & guidance for keeping projects aligned with this template
+- work tracking with your preferred ticketing system (or B[acklog.md](https://github.com/MrLesk/Backlog.md) by default for in-repo ticket tracking)
 
 ## Starting a project
 
